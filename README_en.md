@@ -59,9 +59,9 @@ This procedure is required on all hosts involved in synchronisation.
 The steps are identical for both source and destination hosts.
 1. Execute the build and installation using the following commands:
 ```sh
-curl -LOJs https://github.com/kobayasy/pSync/releases/download/3.18/psync-3.18.tar.gz
-tar xzf psync-3.18.tar.gz
-cd psync-3.18
+curl -LOJs https://github.com/kobayasy/pSync/releases/download/3.19/psync-3.19.tar.gz
+tar xzf psync-3.19.tar.gz
+cd psync-3.19
 ./configure --prefix=$HOME
 make install
 ```
