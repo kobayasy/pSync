@@ -1,4 +1,4 @@
-/* psync.c - Last modified: 25-Jul-2026 (kobayasy)
+/* psync.c - Last modified: 07-Mar-2026 (kobayasy)
  *
  * Copyright (C) 2018-2026 by Yuichi Kobayashi <kobayasy@kobayasy.com>
  *
@@ -1149,6 +1149,7 @@ static int clean_r(STR pathname, const char *entname, time_t backup,
                     goto error;
             }
             closedir(dir), dir = NULL;
+            ONERR(str_cats(&pathname, "", NULL), ERROR_MEMORY);
             if (rmdir(pathname.s) == -1) {
                 status = ERROR_DREMOVE;
                 goto error;
