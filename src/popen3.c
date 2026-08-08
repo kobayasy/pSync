@@ -1,4 +1,4 @@
-/* popen3.c - Last modified: 13-Apr-2026 (kobayasy)
+/* popen3.c - Last modified: 08-Aug-2026 (kobayasy)
  *
  * Copyright (C) 2018-2026 by Yuichi Kobayashi <kobayasy@kobayasy.com>
  *
@@ -101,8 +101,9 @@ int waitexec(pid_t pid) {
     if (pid == 0)
         status = 0;
     else {
-        while ((waitpid(pid, &exit_status, 0) == -1 && errno == EINTR) ||
-               WIFSTOPPED(exit_status) );
+        while (waitpid(pid, &exit_status, 0) == -1)
+            if (errno != EINTR)
+                goto error;
         if (!WIFEXITED(exit_status))
             goto error;
         status = WEXITSTATUS(exit_status);
