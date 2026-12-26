@@ -1,5 +1,5 @@
 # .github/workflows/release.yml
-# Last modified: 18-Jul-2026 (kobayasy)
+# Last modified: 26-Dec-2026 (kobayasy)
 
 name: Release
 
@@ -12,31 +12,21 @@ jobs:
   dist:
     name: Dist
     runs-on: ubuntu-latest
+    env:
+      DIST: psync-
+      REPO: ${{ github.event.repository.name }}
+      TAG: ${{ github.ref_name }}
+    permissions:
+      contents: write
     steps:
     - name: Checkout
       uses: actions/checkout@v7
-    - name: Release
-      id: release
-      uses: actions/create-release@v1
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      with:
-        tag_name: ${{ github.ref }}
-        release_name: pSync ${{ github.ref }}
-    - name: Setenv
-      id: env
-      run: |
-        echo "dist=psync-`basename '${{ github.ref }}'`" >> $GITHUB_OUTPUT
     - name: Preparate
       run: |
-        ln -s src ${{ steps.env.outputs.dist }}
-        tar chzf ${{ steps.env.outputs.dist }}.tar.gz ${{ steps.env.outputs.dist }}
-    - name: Upload
-      uses: actions/upload-release-asset@v1
+        ln -s src "$DIST$TAG"
+        tar chzf "$DIST$TAG.tar.gz" "$DIST$TAG"
+    - name: Release
       env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      with:
-        upload_url: ${{ steps.release.outputs.upload_url }}
-        asset_path: ${{ steps.env.outputs.dist }}.tar.gz
-        asset_name: ${{ steps.env.outputs.dist }}.tar.gz
-        asset_content_type: application/gzip
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        gh release create "$TAG" "$DIST$TAG.tar.gz" --title "$REPO $TAG" --notes "`git log -1 --format='%B'`" --verify-tag
