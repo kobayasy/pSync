@@ -203,7 +203,7 @@ static int info_print(unsigned int host, const char *line) {
                     goto error;
                 for (n = 0; n < INFONFD; ++n) {
                     STR_INIT(buffer, i->host[n].str);
-                    if (ISERR(str_catf(&buffer, "[ %-25s ]", priv.ilist.host[n])))
+                    if (ISERR(str_catf(&buffer, "[ %-25s ]", priv.ilist.host[n].str)))
                         goto error;
                 }
                 update = 1;
@@ -297,7 +297,7 @@ static int info_print(unsigned int host, const char *line) {
         if (ISERR(tpbar_setrow(&buffer, INT_MAX, &priv.tpbar)))
             break;
         if (host < INFONFD) {
-            if (ISERR(str_cats(&buffer, priv.ilist.host[host], ": ", NULL)))
+            if (ISERR(str_cats(&buffer, priv.ilist.host[host].str, ": ", NULL)))
                 break;
             s = i->name;
             if (*s)
