@@ -4,7 +4,7 @@ Installation:
 This procedure is required on all hosts involved in synchronisation. The steps are identical for both source and destination hosts.
 1. Execute the build and installation using the following commands:
 ---
-./configure --prefix=$HOME
+./configure --prefix="$HOME"
 make install
 ---
 2. If ~/bin is not in your PATH, please add it to your environment variables.

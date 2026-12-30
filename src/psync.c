@@ -1,4 +1,4 @@
-/* psync.c - Last modified: 07-Mar-2026 (kobayasy)
+/* psync.c - Last modified: 30-Dec-2026 (kobayasy)
  *
  * Copyright (C) 2018-2026 by Yuichi Kobayashi <kobayasy@kobayasy.com>
  *
@@ -1054,11 +1054,6 @@ static int logging(PRIV *priv) {
         case FST_DNLD|FST_LLNK:
             fprintf(fp, "D %s@\n", fsynced->name);
             break;
-        }
-    }
-    for (fsynced = priv->fsynced.next; *fsynced->name; fsynced = fsynced->next) {
-        ONSTOP(priv->stop, ERROR_STOP);
-        switch (fsynced->st.flags & (FST_DNLD|FST_RTYPE|FST_LTYPE)) {
         case FST_DNLD|FST_RREG:
             fprintf(fp, "A %s\n", fsynced->name);
             break;
@@ -1068,11 +1063,6 @@ static int logging(PRIV *priv) {
         case FST_DNLD|FST_RLNK:
             fprintf(fp, "A %s@\n", fsynced->name);
             break;
-        }
-    }
-    for (fsynced = priv->fsynced.next; *fsynced->name; fsynced = fsynced->next) {
-        ONSTOP(priv->stop, ERROR_STOP);
-        switch (fsynced->st.flags & (FST_DNLD|FST_RTYPE|FST_LTYPE)) {
         case FST_DNLD|FST_RREG|FST_LREG:
             fprintf(fp, "M %s -> %lu,%s\n", fsynced->name, count.backup--, basename_c(fsynced->name));
             break;

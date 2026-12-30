@@ -1,5 +1,5 @@
 # .github/workflows/build-macos.yml
-# Last modified: 18-Jul-2026 (kobayasy)
+# Last modified: 30-Dec-2026 (kobayasy)
 
 name: macOS
 
@@ -13,6 +13,8 @@ jobs:
   build:
     name: Build
     runs-on: macos-latest
+    permissions:
+      contents: read
     steps:
     - name: Checkout
       uses: actions/checkout@v7
@@ -20,7 +22,7 @@ jobs:
       run: |
         mkdir build
         cd build
-        ../src/configure --prefix=$HOME --enable-warnall
+        ../src/configure --prefix="$HOME" --enable-warnall
         make install distclean
         cd ..
         rmdir build

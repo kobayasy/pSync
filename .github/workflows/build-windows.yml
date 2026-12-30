@@ -1,5 +1,5 @@
 # .github/workflows/build-windows.yml
-# Last modified: 18-Jul-2026 (kobayasy)
+# Last modified: 30-Dec-2026 (kobayasy)
 
 name: Windows
 
@@ -13,21 +13,28 @@ jobs:
   build:
     name: Build
     runs-on: windows-latest
+    permissions:
+      contents: read
     defaults:
       run:
         shell: msys2 {0}
     steps:
+    - name: Checkout
+      uses: actions/checkout@v7
     - name: Setup MSYS2
       uses: msys2/setup-msys2@v2
       with:
-        install: make gcc ncurses-devel
-    - name: Checkout
-      uses: actions/checkout@v7
+        msystem: UCRT64
+        update: true
+        install: >-
+          make
+          mingw-w64-ucrt-x86_64-gcc
+          mingw-w64-ucrt-x86_64-ncurses
     - name: Build and install
       run: |
         mkdir build
         cd build
-        ../src/configure --prefix=$HOME --enable-warnall
+        ../src/configure --prefix="$HOME" --enable-warnall
         make install distclean
         cd ..
         rmdir build
