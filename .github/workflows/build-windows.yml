@@ -24,12 +24,9 @@ jobs:
     - name: Setup MSYS2
       uses: msys2/setup-msys2@v2
       with:
-        msystem: UCRT64
+        msystem: MSYS
         update: true
-        install: >-
-          make
-          mingw-w64-ucrt-x86_64-gcc
-          mingw-w64-ucrt-x86_64-ncurses
+        install: make gcc ncurses-devel
     - name: Build and install
       run: |
         mkdir build
